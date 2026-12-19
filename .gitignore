@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+.env*
+migration-audit.md
+migration-blueprint.json

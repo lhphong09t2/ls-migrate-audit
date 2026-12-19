@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#FAF8F4" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'" />
+  <title>Lemon Squeezy to Polar, Paddle &amp; Creem Async Migration — FlowBench Lab</title>
+  <meta name="description" content="100% async Lemon Squeezy migration before the 2027-03-31 payment cutoff. Free MIT local audit CLI plus fixed-scope PR delivery for webhooks, license keys, and PayPal churn rescue." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./favicon.svg" alt="FlowBench Lab mark" width="28" height="28" />
+        <span>FlowBench Lab &middot; LS Migrate</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#cli">Free Local CLI</a>
+        <a href="https://github.com/lhphong09t2/ls-migrate-audit" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="#pricing">Async Tiers</a>
+        <a href="#trust">Zero Key Custody</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#intake">Start Async Brief</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="cutoff-banner">
+          <span class="cutoff-dot" aria-hidden="true"></span>
+          <span>Lemon Squeezy hard cutoff: <strong>2027-03-31</strong></span>
+          <span>&middot;</span>
+          <span id="cutoff-countdown" class="countdown-chip">Hard cutoff 2027-03-31 UTC</span>
+        </div>
+
+        <h1>Migrate off Lemon Squeezy via clean GitHub PR &mdash; zero meetings, zero key custody.</h1>
+        <p class="hero-sub">
+          Lemon Squeezy stops processing payments and renewals on <strong>2027-03-31</strong>, and dashboard imports do not rewrite your
+          <code>X-Signature</code> webhooks, <code>/v1/licenses/*</code> middleware, or PayPal subscribers. Run our free MIT local auditor first,
+          then delegate the full code migration asynchronously to Polar, Paddle Billing, or Creem.
+        </p>
+
+        <ul class="trust-pills">
+          <li>100% Async Written Delivery</li>
+          <li>Zero Discovery Calls or Meetings</li>
+          <li>Zero API Key Custody</li>
+          <li>PR + Automated Unit Tests</li>
+        </ul>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#cli">Run Free Local Audit CLI</a>
+          <a class="btn btn-secondary" href="https://github.com/lhphong09t2/ls-migrate-audit" target="_blank" rel="noopener">View MIT CLI on GitHub</a>
+          <a class="btn btn-secondary" href="#pricing">View Fixed-Scope PR Tiers ($299 / $699)</a>
+        </div>
+
+        <div id="cli" class="cli-card">
+          <div class="cli-tabs" role="tablist" aria-label="Target provider command selector">
+            <button class="tab-btn" type="button" role="tab" aria-selected="true" data-cli-mode="polar">Polar</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-cli-mode="paddle">Paddle Billing</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-cli-mode="creem">Creem</button>
+            <button class="tab-btn" type="button" role="tab" aria-selected="false" data-cli-mode="store">Card vs PayPal Audit</button>
+          </div>
+          <div class="cmd-row">
+            <code id="cli-cmd-text" class="cmd-text">npx github:lhphong09t2/ls-migrate-audit . --target polar</code>
+            <button id="copy-cli-btn" class="btn btn-secondary btn-sm" type="button">Copy command</button>
+          </div>
+          <p id="cli-cmd-note" class="cli-caption">
+            Offline static scan ($0 API key). Outputs PII-redacted <code>migration-audit.md</code> + Polar Standard Webhooks skeleton.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <span class="section-kicker">Why Dashboard Import Is Not Enough</span>
+        <h2>5 engineering gaps that break silently on cutover</h2>
+        <p class="section-lead">
+          Even when card tokens move, production SaaS apps fail on webhook verification, license middleware, and non-card subscribers unless the billing layer is rewritten and tested before cutover.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>1. JSON:API &amp; <code>variant_id</code> Refactor</h3>
+            <p>Replace Lemon Squeezy <code>application/vnd.api+json</code> payloads and <code>variant_id</code> lookups with Polar <code>product_id</code>, Paddle <code>price_id</code>, or Creem checkout sessions.</p>
+          </article>
+          <article class="card">
+            <h3>2. Webhook Signature &amp; Replay Guard</h3>
+            <p>Swap raw <code>X-Signature</code> hex HMAC checks for Polar Standard Webhooks (<code>webhook-signature</code>), Paddle <code>ts;h1</code>, or Creem HMAC with idempotent event deduplication.</p>
+          </article>
+          <article class="card">
+            <h3>3. License Keys &amp; PayPal Rescue</h3>
+            <p>Migrate <code>/v1/licenses/{validate,activate,deactivate}</code> to Polar Benefits / Creem / custom Paddle middleware, and segment PayPal subscribers who cannot silently migrate tokens.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <span class="section-kicker">Fixed-Scope Async Sprints</span>
+        <h2>Transparent PR delivery &mdash; zero retainers, zero calls</h2>
+        <p class="section-lead">
+          Start with the free MIT CLI. If you want an engineer to ship the refactor via clean GitHub PR and unit tests, pick a fixed tier below and submit your redacted <code>migration-audit.md</code>.
+        </p>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3>Starter Migration Sprint</h3>
+            <div class="price-row">
+              <span class="price">$299</span>
+              <span class="sla-pill">48&ndash;72h async PR</span>
+            </div>
+            <p>Built for SaaS apps with up to 5 products/plans needing clean checkout and webhook cutover.</p>
+            <ul class="check-list">
+              <li>Up to 5 products/plans mapped to Polar, Paddle Billing, or Creem</li>
+              <li>Checkout session + customer portal link replacement</li>
+              <li>Idempotent webhook handler rewrite + HMAC signature verification</li>
+              <li>Automated staging unit tests (<code>node --test</code> / Vitest / Jest)</li>
+              <li>Step-by-step cutover &amp; rollback checklist (2 async revisions included)</li>
+            </ul>
+            <a class="btn btn-secondary" href="#intake" data-select-tier="Starter Migration Sprint ($299, 48-72h)">Select Starter ($299)</a>
+          </article>
+
+          <article class="card card-featured">
+            <h3>Pro Migration + License Keys &amp; PayPal Rescue</h3>
+            <div class="price-row">
+              <span class="price">$699</span>
+              <span class="sla-pill">3&ndash;5d async PR</span>
+            </div>
+            <p>Built for multi-plan apps, desktop/extension license keys, affiliates, and PayPal subscriber cohorts.</p>
+            <ul class="check-list">
+              <li>Everything in Starter (unlimited plan/variant mapping across repo)</li>
+              <li>Full <code>/v1/licenses/{validate,activate,deactivate}</code> middleware rewrite</li>
+              <li>Card vs PayPal / non-card churn rescue templates + grace-period state logic</li>
+              <li>Affiliate &amp; file-delivery mapping specification + staging parity suite</li>
+              <li>Dual-webhook transition window + zero-downtime rollback checklist</li>
+            </ul>
+            <a class="btn btn-primary" href="#intake" data-select-tier="Pro Migration + License & PayPal Rescue ($699, 3-5d)">Select Pro ($699)</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <span class="section-kicker">Event Mapping Preview</span>
+        <h2>Core webhook mapping across Polar, Paddle &amp; Creem</h2>
+        <p class="section-lead">Generated directly inside <code>migration-audit.md</code> by the MIT CLI before you spend a dollar.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Lemon Squeezy Event</th>
+                <th>Polar</th>
+                <th>Paddle Billing</th>
+                <th>Creem</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>order_created</code></td>
+                <td><code>order.created</code></td>
+                <td><code>transaction.completed</code></td>
+                <td><code>checkout.completed</code></td>
+              </tr>
+              <tr>
+                <td><code>subscription_created</code></td>
+                <td><code>subscription.created</code></td>
+                <td><code>subscription.created</code></td>
+                <td><code>subscription.active</code></td>
+              </tr>
+              <tr>
+                <td><code>subscription_payment_failed</code></td>
+                <td><code>subscription.past_due</code></td>
+                <td><code>transaction.payment_failed</code></td>
+                <td><code>subscription.past_due</code></td>
+              </tr>
+              <tr>
+                <td><code>subscription_cancelled</code></td>
+                <td><code>subscription.canceled</code></td>
+                <td><code>subscription.canceled</code></td>
+                <td><code>subscription.canceled</code></td>
+              </tr>
+              <tr>
+                <td><code>license_key_created</code></td>
+                <td><code>benefit_grant.created</code></td>
+                <td>Custom / Keygen via <code>transaction.completed</code></td>
+                <td>Native Creem Licenses API</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust" class="section">
+      <div class="container">
+        <span class="section-kicker">Security &amp; Workflow Contract</span>
+        <h2>100% Async / Zero Meetings / Zero Key Custody</h2>
+        <p class="section-lead">
+          Designed for security-conscious founders who want production code merged cleanly without sharing live production credentials or sitting on sales calls.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Step 1: Local Redacted Audit</h3>
+            <p>You run <code>npx github:lhphong09t2/ls-migrate-audit</code> on your own machine. Any API audit talks solely to <code>https://api.lemonsqueezy.com/v1/*</code> and strips emails, names, license keys, and tokens locally.</p>
+          </article>
+          <article class="card">
+            <h3>Step 2: Scoped PR Delivery</h3>
+            <p>You share only the redacted <code>migration-audit.md</code> plus temporary repo access (or fork PR). We write the adapter code and deterministic unit tests without touching live secrets.</p>
+          </article>
+          <article class="card">
+            <h3>Step 3: You Run Cutover</h3>
+            <p>You paste your new Polar, Paddle, or Creem secrets strictly into your own staging and production environment, verify our test suite passes, and merge when ready.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="intake" class="section">
+      <div class="container">
+        <span class="section-kicker">Async Scoping &amp; Intake</span>
+        <h2>Generate your zero-secret async migration brief</h2>
+        <p class="section-lead">
+          This form stays 100% in your browser (zero trackers, zero server upload). Paste your summary and send via email, <a href="https://contra.com/phong_le_w9gsh5dm" target="_blank" rel="noopener">Contra</a>, or <a href="https://www.upwork.com/freelancers/~01a4e45c044cace574" target="_blank" rel="noopener">Upwork Project Catalog</a>.
+        </p>
+
+        <div class="grid-2">
+          <form class="card intake-form" id="intake-form">
+            <div class="form-row">
+              <div>
+                <label for="intake-tier">Service Tier</label>
+                <select id="intake-tier" name="tier">
+                  <option value="Starter Migration Sprint ($299, 48-72h)">Starter Migration Sprint ($299, 48-72h)</option>
+                  <option value="Pro Migration + License & PayPal Rescue ($699, 3-5d)">Pro Migration + License &amp; PayPal Rescue ($699, 3-5d)</option>
+                </select>
+              </div>
+              <div>
+                <label for="intake-target">Target Merchant of Record</label>
+                <select id="intake-target" name="target">
+                  <option value="Polar">Polar (polar.sh)</option>
+                  <option value="Paddle Billing">Paddle Billing</option>
+                  <option value="Creem">Creem (creem.io)</option>
+                  <option value="Recommend best fit from audit">Recommend best fit from audit</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label for="intake-stack">Backend Stack</label>
+                <input id="intake-stack" type="text" placeholder="e.g., Next.js App Router + Supabase / Node ESM" />
+              </div>
+              <div>
+                <label for="intake-repo">GitHub Repo URL or Handle</label>
+                <input id="intake-repo" type="text" placeholder="e.g., github.com/acme/app (private invite later)" />
+              </div>
+            </div>
+
+            <div>
+              <label for="intake-notes">Redacted <code>migration-audit.md</code> Summary (never paste API keys)</label>
+              <textarea id="intake-notes" placeholder="Paste finding counts, detected events, or Card vs PayPal % from migration-audit.md..."></textarea>
+              <p id="secret-warning" class="status-note">Zero Key Custody: attach only your redacted migration-audit.md when emailing.</p>
+            </div>
+          </form>
+
+          <div class="card">
+            <h3>Ready-to-Send Async Brief</h3>
+            <pre id="brief-preview" class="brief-output"></pre>
+            <div class="hero-actions mt-16">
+              <a id="mailto-brief-link" class="btn btn-primary" href="mailto:lhphong09t2@gmail.com">Send Async Brief by Email</a>
+              <button id="copy-brief-btn" class="btn btn-secondary" type="button">Copy async brief</button>
+            </div>
+            <p class="status-note">
+              Prefer marketplace escrow? Book directly on <a href="https://contra.com/phong_le_w9gsh5dm" target="_blank" rel="noopener">Contra</a> or <a href="https://www.upwork.com/freelancers/~01a4e45c044cace574" target="_blank" rel="noopener">Upwork</a>. Invoice / Polar checkout link sent asynchronously upon scope confirmation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <span class="section-kicker">Technical FAQ</span>
+        <h2>Common engineering &amp; billing questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>Do I ever need to send my Lemon Squeezy, Polar, or Paddle API keys?</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>No. You run <code>npx github:lhphong09t2/ls-migrate-audit</code> locally on your own machine. All code delivery happens through a GitHub Pull Request with mocked and staging-ready unit tests; you paste live secrets strictly in your own hosting dashboard.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Can PayPal subscriptions migrate automatically without asking customers to re-checkout?</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>No. Non-card payment methods such as PayPal cannot silently transfer billing agreements across Merchants of Record. Our Pro tier segments your PayPal cohort and ships automated pre-cutoff update reminders and grace-period handling.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>What is the refund policy?</span>
+              <span aria-hidden="true">+</span>
+            </summary>
+            <p>100% full refund within 14 days if canceled before PR implementation starts, or if delivered PR tests fail to pass agreed scope checks. Full details are published in our <a href="./terms.html">Terms of Service</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 FlowBench Lab &middot; 100% Async Engineering &amp; MIT Tooling</span>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms &amp; Refund Policy</a>
+        <a href="https://github.com/lhphong09t2/ls-migrate-audit" target="_blank" rel="noopener">GitHub CLI (MIT)</a>
+        <a href="https://lhphong09t2.github.io/flowbench/" target="_blank" rel="noopener">FlowBench Lab</a>
+        <a href="mailto:lhphong09t2@gmail.com">lhphong09t2@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

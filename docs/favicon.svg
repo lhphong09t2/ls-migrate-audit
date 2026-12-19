@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="fb-lm-title">
+  <title id="fb-lm-title">FlowBench Lab — The Datum F Mark</title>
+  <defs>
+    <path id="lm-flow-stem" d="M 212 392 A 194 194 0 0 1 406 198 L 824 198 Q 836 198 836 210 L 836 324 Q 836 336 824 336 L 406 336 A 56 56 0 0 0 350 392 L 350 814 Q 350 826 338 826 L 224 826 Q 212 826 212 814 Z"/>
+    <path id="lm-bench-bar" d="M 406 478 Q 406 468 416 468 L 744 468 Q 757 468 748 477 L 632 593 Q 629 596 621 596 L 416 596 Q 406 596 406 586 Z"/>
+
+    <clipPath id="lm-flow-clip">
+      <use href="#lm-flow-stem"/>
+    </clipPath>
+    <clipPath id="lm-bench-clip">
+      <use href="#lm-bench-bar"/>
+    </clipPath>
+
+    <linearGradient id="lm-alabaster" x1="260" y1="198" x2="680" y2="826" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FAF8F4"/>
+      <stop offset="0.52" stop-color="#F0ECE2"/>
+      <stop offset="1" stop-color="#E4DFD3"/>
+    </linearGradient>
+
+    <linearGradient id="lm-alabaster-rim" x1="220" y1="198" x2="780" y2="826" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#9A9284" stop-opacity="0.32"/>
+    </linearGradient>
+
+    <linearGradient id="lm-vermilion" x1="420" y1="468" x2="700" y2="596" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF6B47"/>
+      <stop offset="0.5" stop-color="#EC5531"/>
+      <stop offset="1" stop-color="#D94322"/>
+    </linearGradient>
+
+    <linearGradient id="lm-vermilion-rim" x1="406" y1="468" x2="740" y2="596" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF2EA" stop-opacity="0.82"/>
+      <stop offset="0.5" stop-color="#FF9C7E" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#751B08" stop-opacity="0.42"/>
+    </linearGradient>
+
+    <!-- Contact + ambient drop shadow for crisp legibility on both light and dark video surfaces -->
+    <filter id="lm-shadow" x="-14%" y="-12%" width="128%" height="132%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0E0E0D" flood-opacity="0.42"/>
+      <feDropShadow dx="2" dy="16" stdDeviation="14" flood-color="#0E0E0D" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+
+  <g transform="translate(512 512) scale(1.28) translate(-524 -512)">
+    <g filter="url(#lm-shadow)">
+      <use href="#lm-flow-stem" fill="url(#lm-alabaster)"/>
+      <use href="#lm-bench-bar" fill="url(#lm-vermilion)"/>
+    </g>
+    <g clip-path="url(#lm-flow-clip)">
+      <use href="#lm-flow-stem" fill="none" stroke="url(#lm-alabaster-rim)" stroke-width="5"/>
+    </g>
+    <g clip-path="url(#lm-bench-clip)">
+      <use href="#lm-bench-bar" fill="none" stroke="url(#lm-vermilion-rim)" stroke-width="5"/>
+    </g>
+  </g>
+</svg>

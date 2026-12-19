@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#FAF8F4" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'" />
+  <title>Privacy Policy — LS Migrate by FlowBench Lab</title>
+  <meta name="description" content="Zero-custody, local-first privacy policy for the ls-migrate-audit MIT CLI and FlowBench Lab async migration services." />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./favicon.svg" alt="FlowBench Lab mark" width="28" height="28" />
+        <span>FlowBench Lab &middot; LS Migrate</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html">Overview</a>
+        <a href="./terms.html">Terms &amp; Refunds</a>
+        <a class="nav-cta" href="./index.html#intake">Start Async Brief</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="card legal-card">
+      <span class="section-kicker">Last Updated: 2026-12-19</span>
+      <h1>Privacy Policy &amp; Zero Key Custody Guarantee</h1>
+      <p>
+        FlowBench Lab publishes the open-source <code>ls-migrate-audit</code> CLI and delivers asynchronous billing migration sprints.
+        Both the static landing site and the local CLI are built around strict data minimization and zero secret custody.
+      </p>
+
+      <h2>1. Static Website Data Practices</h2>
+      <ul>
+        <li>This landing page uses zero analytics cookies, zero third-party ad pixels, and zero server-side tracking.</li>
+        <li>The Async Intake Brief builder runs 100% client-side in your browser and never transmits form fields unless you choose to email or paste the generated brief yourself.</li>
+        <li>Interactive clipboard copy and countdown rendering operate strictly in local browser memory.</li>
+      </ul>
+
+      <h2>2. Local CLI Execution (<code>ls-migrate-audit</code>)</h2>
+      <ul>
+        <li>Static codebase scanning operates offline without network requests or API keys.</li>
+        <li>When you explicitly pass <code>--audit-store</code> with a local <code>LEMONSQUEEZY_API_KEY</code>, outbound read-only <code>GET</code> requests connect solely to <code>https://api.lemonsqueezy.com/v1/*</code> directly from your workstation.</li>
+        <li>Before writing <code>migration-audit.md</code> or <code>migration-blueprint.json</code>, the CLI strips customer emails, customer names, card digits, raw license keys, signed portal URLs, and API tokens.</li>
+      </ul>
+
+      <h2>3. Client Engagement &amp; Repository Access</h2>
+      <ul>
+        <li>Do not email, paste, or commit live production secrets, <code>.env</code> files, or customer exports.</li>
+        <li>Paid migration sprints use temporary scoped repository invites or fork Pull Requests and are deleted/revoked immediately after PR merge and acceptance.</li>
+        <li>Billing and escrow records are processed via the chosen checkout rail (Polar.sh, Contra, or Upwork) subject to each platform&rsquo;s respective privacy policy.</li>
+      </ul>
+
+      <h2>4. Contact</h2>
+      <p>
+        For privacy questions or data deletion requests after an engagement, email
+        <a href="mailto:lhphong09t2@gmail.com">lhphong09t2@gmail.com</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 FlowBench Lab</span>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./terms.html">Terms &amp; Refund Policy</a>
+        <a href="mailto:lhphong09t2@gmail.com">lhphong09t2@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

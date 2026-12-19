@@ -1,0 +1,46 @@
+{
+  "name": "ls-migrate-audit",
+  "version": "0.1.0",
+  "description": "Zero-dependency local static codebase scanner & PII-redacted Lemon Squeezy -> Polar / Paddle / Creem migration blueprint CLI.",
+  "type": "module",
+  "license": "MIT",
+  "author": "FlowBench Lab <lhphong09t2@gmail.com>",
+  "homepage": "https://lhphong09t2.github.io/ls-migrate-audit/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lhphong09t2/ls-migrate-audit.git"
+  },
+  "bin": {
+    "ls-migrate-audit": "./bin/ls-migrate-audit.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./scanner": "./src/scanner.mjs",
+    "./mapper": "./src/mapper.mjs",
+    "./store_audit": "./src/store_audit.mjs",
+    "./redact": "./src/redact.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "audit": "node ./bin/ls-migrate-audit.mjs"
+  },
+  "keywords": [
+    "lemonsqueezy",
+    "polar",
+    "paddle",
+    "creem",
+    "migration",
+    "webhooks",
+    "license-keys",
+    "audit"
+  ],
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
